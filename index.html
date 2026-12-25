@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smart Transfer – Chuyển dữ liệu</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <button id="brand" class="ghost">⇄ Smart Transfer</button>
+  <span><select id="lang" aria-label="Language"><option value="vi">Tiếng Việt</option><option value="en">English</option></select>
+  <select id="theme" aria-label="Theme"><option value="auto">Auto</option><option value="light">☀</option><option value="dark">☾</option></select></span>
+</header>
+<main>
+  <section id="home">
+    <h1 data-t="title"></h1><p data-t="sub"></p>
+    <div class="grid">
+      <button class="card" id="goSend"><b>↑</b><strong data-t="send"></strong><span data-t="sendD"></span></button>
+      <button class="card" id="goRecv"><b>↓</b><strong data-t="recv"></strong><span data-t="recvD"></span></button>
+    </div>
+    <p data-t="feat"></p><p><small data-t="privacy"></small></p>
+  </section>
+
+  <section id="send" hidden>
+    <div id="drop">
+      <p data-t="drop"></p>
+      <label class="btn"><span data-t="upload"></span><input type="file" id="files" multiple class="sr"></label>
+      <label class="btn alt"><span data-t="folder"></span><input type="file" id="dir" webkitdirectory class="sr"></label>
+    </div>
+    <p id="total" aria-live="polite"></p><ul id="list"></ul>
+    <button class="btn alt" id="remove" data-t="remove"></button>
+    <button class="btn" id="create" data-t="create"></button>
+  </section>
+
+  <section id="wait" hidden class="center">
+    <h2 data-t="waiting"></h2><p data-t="scanOr"></p>
+    <div id="qr"></div>
+    <output id="code"></output><p id="expiry"></p>
+    <button class="btn" id="copy" data-t="copy"></button>
+    <button class="btn alt" id="regen" data-t="regen"></button>
+    <button class="btn alt cancel" data-t="cancel"></button>
+  </section>
+
+  <section id="recv" hidden class="center">
+    <h2 data-t="scan"></h2><p data-t="scanD"></p>
+    <button class="btn" id="cam" data-t="openCam"></button>
+    <div id="scanner" hidden><video id="video" playsinline muted></video><i></i>
+      <button class="btn alt" id="flip" data-t="flip"></button><button class="btn alt" id="closeCam" data-t="closeCam"></button></div>
+    <p class="or" data-t="or"></p>
+    <div id="boxes"></div>
+    <button class="btn" id="connect" data-t="connect"></button>
+  </section>
+
+  <section id="pick" hidden>
+    <h2 id="from"></h2>
+    <input id="search" type="search" aria-label="Search">
+    <select id="filter" aria-label="Filter"><option value="" data-t="all"></option><option value="image" data-t="image"></option><option value="video" data-t="video"></option><option value="audio" data-t="audio"></option><option value="doc" data-t="doc"></option></select>
+    <label class="row"><input type="checkbox" id="allBox"><span data-t="selectAll" id="allText"></span></label>
+    <ul id="remote"></ul>
+    <p id="picked" aria-live="polite"></p>
+    <button class="btn" id="get" data-t="get" disabled></button>
+    <button class="btn alt cancel" data-t="cancel"></button>
+  </section>
+
+  <section id="progress" hidden class="center">
+    <div class="link"><span>📱</span><i></i><span>💻</span></div>
+    <div id="ring"><b id="pct">0%</b></div>
+    <progress id="bar" max="1" value="0"></progress>
+    <p id="fname"></p><progress id="fbar" max="1" value="0"></progress>
+    <p id="stats" aria-live="off"></p>
+    <button class="btn alt cancel" data-t="cancel"></button>
+  </section>
+
+  <section id="done" hidden class="center">
+    <h2 id="doneTitle"></h2><p id="summary"></p><ul id="results"></ul>
+    <button class="btn" id="zip" data-t="zip"></button>
+    <button class="btn alt" id="retry" data-t="retry"></button>
+    <button class="btn alt" id="more" data-t="more"></button>
+    <button class="btn alt" id="homeBtn" data-t="home"></button>
+  </section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/language.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sender.js"></script>
+<script src="js/receiver.js"></script>
+</body>
+</html>
